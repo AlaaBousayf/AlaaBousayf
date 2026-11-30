@@ -398,6 +398,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .more-card:hover .more-media.long img { transform: translateY(calc(-100% + 316px)); }
 @media (max-width: 760px) {
   .phones .screen { width: 140px; border-width: 4px; border-radius: 18px; }
+  .mock-row { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mock-row .mock-img:nth-child(3) { display: none; }
+  .mock-row .mock-img { transform: scale(1.12); }
   .more-media.long { height: 260px; }
   .more-card:hover .more-media.long img { transform: none; }
   .sub-head { margin-top: 44px; }
