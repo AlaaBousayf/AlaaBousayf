@@ -373,6 +373,36 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .more-media { height: 200px; padding: 18px; }
   .more-card { border-radius: 20px; }
 }
+
+/* ---------- sharp images ---------- */
+.mock-img { display: block; height: auto; filter: drop-shadow(0 24px 30px rgba(17,17,20,.18)); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.mock-img:hover { transform: translateY(-6px) scale(1.02); }
+.hero-mock { width: 100%; max-width: 560px; margin-inline: auto; }
+.mock-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; align-items: end; width: 100%; }
+.mock-row.two { grid-template-columns: 1fr 1fr; }
+.mock-row .mock-img { width: 100%; }
+.hero-shot { padding: 0; }
+.hero-shot img { border-radius: 14px; }
+.shot img { width: 100%; }
+.phones { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; width: 100%; scrollbar-width: thin; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.phones .screen { flex: none; width: 168px; height: auto; border-radius: 22px; background: #fff; box-shadow: var(--card-shadow); scroll-snap-align: start; border: 5px solid #111; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.phones .screen:hover { transform: translateY(-6px); }
+.swipe-hint { justify-self: start; font: 500 .72rem var(--font-mono); color: var(--muted); }
+.case-wide { grid-column: 1 / -1; }
+.sub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-top: 72px; }
+.sub-head h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.04em; }
+.sub-head h3 .serif { color: var(--accent); }
+.sub-head p { color: var(--muted); }
+.more-media.long { height: 340px; align-items: flex-start; padding: 24px 28px 0; overflow: hidden; }
+.more-media.long img { width: 100%; max-width: 380px; max-height: none; border-radius: 8px 8px 0 0; transition: transform 5s cubic-bezier(.4,0,.2,1); }
+.more-card:hover .more-media.long img { transform: translateY(calc(-100% + 316px)); }
+@media (max-width: 760px) {
+  .phones .screen { width: 140px; border-width: 4px; border-radius: 18px; }
+  .more-media.long { height: 260px; }
+  .more-card:hover .more-media.long img { transform: none; }
+  .sub-head { margin-top: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .more-card:hover .more-media.long img { transform: none; } }
 /* ---------- phone polish ---------- */
 @media (max-width: 760px) {
   .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -523,9 +553,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       </div>
 
       <div class="stage" id="stage" aria-label="Featured designs">
-        <div class="float s1" data-depth="18"><div class="float-in"><div class="cap">LIU / BPMS portal</div><img src="images/liu-bpms.png" width="722" height="397" alt="LIU BPMS portal welcome screen"></div></div>
-        <div class="float s3" data-depth="34"><div class="float-in"><div class="cap">Foody / Onboarding</div><img src="images/foody-onboarding.png" width="635" height="305" alt="Foody onboarding screens"></div></div>
-        <div class="float s2" data-depth="26"><div class="float-in"><div class="cap">Mowarred / UI</div><img src="images/mowarred-hifi.png" width="524" height="303" alt="Mowarred app screens"></div></div>
+        <div class="float s1" data-depth="18"><div class="float-in"><div class="cap">LIU / BPMS portal</div><img src="images/liu-portal.jpg" width="1600" height="879" alt="LIU BPMS portal welcome screen"></div></div>
+        <div class="float s3" data-depth="34"><div class="float-in"><div class="cap">Manasa / Splash</div><img src="images/manasa-hero.jpg" width="1500" height="1125" alt="Manasa app splash screen"></div></div>
+        <div class="float s2" data-depth="26"><div class="float-in"><div class="cap">Mowarred / Welcome</div><img src="images/mowarred-hero.png" width="692" height="576" alt="Mowarred welcome and shop screens"></div></div>
         <span class="badge k1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" stroke-linejoin="round"/></svg>1st place · TGP</span>
       </div>
     </div>
@@ -547,7 +577,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
             <div class="mock-bar"><i></i><i></i><i></i><span>Mowarred / Home</span></div>
             <div class="mock-body">
               <div class="layers"><span class="on">▣ Home</span><span>▢ Header</span><span>▢ Search</span><span>▢ Categories</span><span>▢ Top products</span><span>▢ Tab bar</span></div>
-              <div class="artboard"><img src="images/mowarred-hifi.png" width="524" height="303" alt=""><span class="sel-box"><span class="sel-lbl">Frame · 393 × 852</span></span></div>
+              <div class="artboard"><img src="images/mowarred-shop.png" width="757" height="708" alt=""><span class="sel-box"><span class="sel-lbl">Frame · 393 × 852</span></span></div>
             </div>
           </div>
         </div>
@@ -578,7 +608,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <h2>Design <span class="serif">work</span></h2>
-        <p>Six projects, from user research to final UI. Scroll, and each one slides over the last.</p>
+        <p>Four case studies from user research to final UI. Scroll, and each one slides over the last.</p>
       </div>
 
       <div class="stack">
@@ -590,13 +620,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
             <div class="process" aria-label="Design process">
               <span><b>01</b>Brief</span><span><b>02</b>Personas</span><span><b>03</b>Flows</span><span><b>04</b>Wireframes</span><span><b>05</b>UI</span>
             </div>
-            <p class="desc">Shops still order stock by calls and messaging apps, so orders get lost and stock is unclear. I built personas and empathy maps, mapped the flows, and moved from 14 wireframes to a final design with a reusable component set.</p>
+            <p class="desc">Shops still order stock by calls and messaging apps, so orders get lost and stock is unclear. I built personas and empathy maps, mapped the flows, and moved from 14 wireframes to a full app: brands, products and reviews, cart, payment in LYD and order tracking.</p>
             <div class="chips"><span class="chip">UX research</span><span class="chip">Personas</span><span class="chip">Design system</span></div>
             <a class="case-link magnetic" href="https://www.figma.com/design/ASu2nE0PNxoaKJepz3E3XK/Mowarred-UX-UI-project" target="_blank" rel="noopener">View in Figma <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="case-media tilt" data-cursor="view">
-            <figure class="shot"><figcaption>Home · Categories · Brand · Product</figcaption><img src="images/mowarred-hifi.png" width="524" height="303" alt="Mowarred final screens"></figure>
-            <figure class="shot"><figcaption>WF1 → WF8 · wireframes</figcaption><img src="images/mowarred-wireframes.png" width="772" height="305" alt="Mowarred wireframes"></figure>
+          <div class="case-media">
+            <img class="mock-img hero-mock" src="images/mowarred-hero.png" width="692" height="576" alt="Mawrad welcome screen and shop screen on two phones">
+            <div class="mock-row">
+              <img class="mock-img" src="images/mowarred-categories.png" width="592" height="841" alt="Brand categories and the Al-Naseem brand page">
+              <img class="mock-img" src="images/mowarred-product.png" width="705" height="624" alt="Product page with ratings and reviews">
+              <img class="mock-img" src="images/mowarred-cart.png" width="744" height="624" alt="Cart and payment screens in LYD">
+            </div>
           </div>
         </article>
 
@@ -609,10 +643,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
             <div class="chips"><span class="chip">Onboarding</span><span class="chip">Quiz flow</span><span class="chip">Visual design</span></div>
             <a class="case-link magnetic" href="https://www.figma.com/design/RuNMRCZtykRbjfgLFnJEZm/Foody-app--TGP--Alaa-Bousayf" target="_blank" rel="noopener">View in Figma <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="case-media tilt" data-cursor="view">
-            <figure class="shot"><figcaption>Splash · Onboarding · Allergies · Dislikes</figcaption><img src="images/foody-onboarding.png" width="635" height="305" alt="Foody onboarding screens"></figure>
-            <figure class="shot"><figcaption>Q3 · Result · Details</figcaption><img src="images/foody-result.png" width="435" height="260" alt="Foody result screens"></figure>
+          <div class="case-media">
+            <div class="phones" aria-label="Foody screens">
+              <img class="screen" src="images/foody-splash.png" width="390" height="844" alt="Foody splash screen: Never feel confused">
+              <img class="screen" src="images/foody-onboarding.png" width="390" height="844" alt="Onboarding: Explore, Decide, Pick">
+              <img class="screen" src="images/foody-dislikes.png" width="390" height="1047" alt="Choose dishes you don't prefer">
+              <img class="screen" src="images/foody-price.png" width="390" height="844" alt="Question two: the price">
+              <img class="screen" src="images/foody-wait.png" width="390" height="830" alt="Wait for the result">
+              <img class="screen" src="images/foody-result.png" width="375" height="810" alt="Result: Sausage Nasi Goreng with ingredients">
+            </div>
+            <p class="swipe-hint" aria-hidden="true">Scroll sideways to see the flow →</p>
           </div>
+          <figure class="shot case-wide"><figcaption>Research · brief, personas, empathy maps, problem statements</figcaption><img src="images/foody-research.jpg" width="2000" height="436" alt="Foody research board with project brief, two personas, empathy maps and problem statements"></figure>
         </article>
 
         <article class="case c-liu">
@@ -620,15 +662,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
             <span class="idx"><b>03</b> / Design system · Web · RTL</span>
             <h3>Libyan International University</h3>
             <p class="one">One visual language for the website, a conference and a staff portal.</p>
-            <p class="desc">I wrote the website guidelines (palette, type scale, components), then used them on an Arabic conference page with a live countdown and on the welcome screen of the university's BPMS portal.</p>
+            <p class="desc">I wrote the full website guidelines: colours, typography, grid and spacing, text fields, buttons, sidebars and cards. Then I used them on an Arabic conference page and on the welcome screen of the university's BPMS portal.</p>
             <div class="chips"><span class="chip">Style guide</span><span class="chip">Arabic RTL</span><span class="chip">1440 desktop</span></div>
             <a class="case-link magnetic" href="https://www.figma.com/design/N71ORhlGkNH30993uQEX37/My-designs" target="_blank" rel="noopener">View in Figma <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="case-media tilt" data-cursor="view">
-            <figure class="shot"><figcaption>BPMS portal · 1600 × 879</figcaption><img src="images/liu-bpms.png" width="722" height="397" alt="LIU BPMS portal"></figure>
+          <div class="case-media">
+            <figure class="shot"><figcaption>BPMS portal · 1600 × 879</figcaption><img src="images/liu-portal.jpg" width="1600" height="879" alt="LIU BPMS portal welcome screen: Your Gateway to Smart Processes"></figure>
             <div class="duo">
-              <figure class="shot"><figcaption>Guidelines</figcaption><img src="images/liu-guidelines.png" width="388" height="460" alt="LIU website guidelines"></figure>
-              <figure class="shot"><figcaption>Conference · RTL</figcaption><img src="images/liu-conference.png" width="338" height="460" alt="Arabic conference page"></figure>
+              <figure class="shot"><figcaption>Guidelines · colours</figcaption><img src="images/liu-guide-cover.jpg" width="914" height="1300" alt="LIMU website guidelines cover and colour palette"></figure>
+              <figure class="shot"><figcaption>Guidelines · typography</figcaption><img src="images/liu-guide-type.jpg" width="1300" height="1146" alt="Typography scale for headings and body text"></figure>
             </div>
           </div>
         </article>
@@ -638,25 +680,38 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
             <span class="idx"><b>04</b> / Mobile app · Arabic</span>
             <h3>Manasa <span class="ar" style="font-weight:600;color:var(--muted)">منصة</span></h3>
             <p class="one">An Arabic e-learning app that keeps working when the connection doesn't.</p>
-            <p class="desc">Learners browse trainers, open a course to see lessons, rating and student count, and download lessons for offline viewing with clear progress, pause and delete controls.</p>
+            <p class="desc">Learners browse trainers, open a course to see lessons, rating and student count, and download lessons for offline viewing with clear progress, pause and delete controls. The flow also covers sign up, login, password reset and subscription plans.</p>
             <div class="chips"><span class="chip">Arabic RTL</span><span class="chip">Offline first</span><span class="chip">iOS</span></div>
             <a class="case-link magnetic" href="https://www.figma.com/design/N71ORhlGkNH30993uQEX37/My-designs" target="_blank" rel="noopener">View in Figma <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="case-media tilt" data-cursor="view">
-            <figure class="shot"><figcaption>download course · trainers · course</figcaption><img src="images/manasa-courses.png" width="714" height="392" alt="Manasa app screens"></figure>
+          <div class="case-media">
+            <figure class="shot hero-shot"><img src="images/manasa-hero.jpg" width="1500" height="1125" alt="Manasa splash screen on a phone in a dark sand scene"></figure>
+            <div class="mock-row two">
+              <img class="mock-img" src="images/manasa-course.png" width="1200" height="900" alt="Course details screens">
+              <img class="mock-img" src="images/manasa-trainers.png" width="1200" height="900" alt="Trainers and downloads screens">
+            </div>
           </div>
         </article>
 
       </div>
 
+      <div class="sub-head" data-reveal><h3>More <span class="serif">designs</span></h3><p>Landing pages and web projects. Hover a page to scroll through it.</p></div>
       <div class="more" data-reveal>
         <article class="more-card">
-          <div class="more-media b-invoice"><img src="images/student-invoice.png" width="438" height="438" alt="Arabic tuition invoice"></div>
-          <div class="more-text"><span class="idx"><b>05</b> / Document design · A4</span><h3>Tuition invoice</h3><p>Complex payment details made clear on one Arabic page.</p><a class="link-sm" href="https://www.figma.com/design/VnBUlYo0lXl2o6GrUPRJQ1/%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%B7%D8%A7%D9%84%D8%A8" target="_blank" rel="noopener">View in Figma ↗</a></div>
+          <div class="more-media long" style="background:var(--t-invoice)"><img src="images/web-futuretech.jpg" width="741" height="2000" alt="Future Tech company website wireframe"></div>
+          <div class="more-text"><span class="idx"><b>05</b> / Website · In progress</span><h3>Future Tech website</h3><p>A cleaner, structured redesign of the company website, from services to contact.</p></div>
         </article>
         <article class="more-card">
-          <div class="more-media b-sage"><img src="images/ecommerce-wireframe.png" width="271" height="390" alt="Store wireframe"><img src="images/ecommerce-hifi.png" width="271" height="390" alt="Final store design"></div>
-          <div class="more-text"><span class="idx"><b>06</b> / Web · E-commerce</span><h3>The Sage Collection</h3><p>A storefront taken from wireframe to final design.</p><a class="link-sm" href="https://www.figma.com/design/N71ORhlGkNH30993uQEX37/My-designs" target="_blank" rel="noopener">View in Figma ↗</a></div>
+          <div class="more-media long" style="background:#fdf3e1"><img src="images/web-haircare.jpg" width="618" height="2000" alt="HairCare serum landing page"></div>
+          <div class="more-text"><span class="idx"><b>06</b> / Landing page</span><h3>HairCare serum</h3><p>A product landing page that walks visitors from benefits to reviews to a clear offer.</p></div>
+        </article>
+        <article class="more-card">
+          <div class="more-media long" style="background:#efe7dc"><img src="images/web-coffee.jpg" width="724" height="2000" alt="Coffee shop website"></div>
+          <div class="more-text"><span class="idx"><b>07</b> / Website</span><h3>Coffee shop</h3><p>A warm café website with menus, desserts, reviews and a newsletter offer.</p></div>
+        </article>
+        <article class="more-card">
+          <div class="more-media" style="background:var(--t-invoice)"><img src="images/student-invoice.png" width="438" height="438" alt="Arabic tuition invoice"></div>
+          <div class="more-text"><span class="idx"><b>08</b> / Document · Arabic A4</span><h3>Tuition invoice</h3><p>Complex payment details made clear on one Arabic page.</p><a class="link-sm" href="https://www.figma.com/design/VnBUlYo0lXl2o6GrUPRJQ1/%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%B7%D8%A7%D9%84%D8%A8" target="_blank" rel="noopener">View in Figma ↗</a></div>
         </article>
       </div>
     </div>
