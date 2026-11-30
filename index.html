@@ -872,6 +872,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
   // Stacked cards: scale the card underneath as the next one covers it
   const cases = Array.from(document.querySelectorAll('.case'));
+  // Tall cards stick by their bottom edge, so every card is fully readable before the next one covers it
+  function stickTops() {
+    cases.forEach(function (c, i) {
+      c.style.top = innerWidth <= 960 ? '' : Math.min(96 + i * 18, innerHeight - c.offsetHeight - 24) + 'px';
+    });
+  }
+  addEventListener('resize', stickTops); addEventListener('load', stickTops); stickTops();
   function stackFx() {
     if (innerWidth <= 960) { cases.forEach(function (c) { c.style.transform = ''; c.style.filter = ''; }); return; }
     cases.forEach(function (c, i) {
