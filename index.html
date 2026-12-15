@@ -27,6 +27,7 @@
   --t-foody: #fdece6;
   --t-liu: #e6edf6;
   --t-manasa: #efe8ff;
+  --t-future: #e2f3ee;
   --t-invoice: #ecf0f5;
   --t-sage: #eef0e0;
   --card-shadow: 0 1px 2px rgba(17,17,20,.05), 0 30px 60px -20px rgba(17,17,20,.22);
@@ -39,7 +40,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0d0d10; --surface: #16161b; --ink: #f2f2ee; --ink-2: #cdcdd3; --muted: #93939c; --line: #24242b;
     --accent: #ff6a47; --accent-2: #7d9bff; --accent-3: #a98bff;
-    --t-mowarred: #141b33; --t-foody: #2a1813; --t-liu: #131a26; --t-manasa: #1c1530; --t-invoice: #151a22; --t-sage: #1c1d14;
+    --t-mowarred: #141b33; --t-foody: #2a1813; --t-liu: #131a26; --t-manasa: #1c1530; --t-future: #0e221f; --t-invoice: #151a22; --t-sage: #1c1d14;
     --card-shadow: 0 1px 2px rgba(0,0,0,.5), 0 30px 60px -20px rgba(0,0,0,.7);
     color-scheme: dark;
   }
@@ -47,7 +48,7 @@
 :root[data-theme="dark"] {
   --bg: #0d0d10; --surface: #16161b; --ink: #f2f2ee; --ink-2: #cdcdd3; --muted: #93939c; --line: #24242b;
   --accent: #ff6a47; --accent-2: #7d9bff; --accent-3: #a98bff;
-  --t-mowarred: #141b33; --t-foody: #2a1813; --t-liu: #131a26; --t-manasa: #1c1530; --t-invoice: #151a22; --t-sage: #1c1d14;
+  --t-mowarred: #141b33; --t-foody: #2a1813; --t-liu: #131a26; --t-manasa: #1c1530; --t-future: #0e221f; --t-invoice: #151a22; --t-sage: #1c1d14;
   --card-shadow: 0 1px 2px rgba(0,0,0,.5), 0 30px 60px -20px rgba(0,0,0,.7);
   color-scheme: dark;
 }
@@ -183,6 +184,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c-foody { --i: 1; background: var(--t-foody); }
 .c-liu { --i: 2; background: var(--t-liu); }
 .c-manasa { --i: 3; background: var(--t-manasa); }
+.c-future { --i: 4; background: var(--t-future); }
+.ft-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 470px; }
+.ft-phones img { width: 100%; height: auto; border-radius: 18px; border: 4px solid #0b1416; box-shadow: var(--card-shadow); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.ft-phones img:hover { transform: translateY(-6px); }
+@media (max-width: 760px) { .ft-phones { gap: 8px; } .ft-phones img { border-radius: 12px; border-width: 3px; } }
 .c-invoice { --i: 4; background: var(--t-invoice); }
 .c-sage { --i: 5; background: var(--t-sage); }
 .process { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
@@ -356,7 +362,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 /* ---------- calmer extras ---------- */
 .case .chips { display: none; }
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
 .more-card { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: grid; background: var(--bg); transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s; }
 .more-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--ink) 18%, var(--line)); }
 .more-media { height: 260px; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 24px; }
@@ -611,7 +617,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <h2>Design <span class="serif">work</span></h2>
-        <p>Four case studies from user research to final UI. Scroll, and each one slides over the last.</p>
+        <p>Five case studies from user research to final UI. Scroll, and each one slides over the last.</p>
       </div>
 
       <div class="stack">
@@ -696,14 +702,32 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           </div>
         </article>
 
+        <article class="case c-future">
+          <div class="case-text">
+            <span class="idx"><b>05</b> / Website · Design + front-end</span>
+            <h3>Future Tech</h3>
+            <p class="one">A bilingual website for a Libyan technology company, designed and built to feel as modern as its work.</p>
+            <p class="desc">I redesigned the company website from the ground up: a bold hero with key numbers, an interactive services explorer, a sector-by-sector industries section and a project showcase where visitors tap through real screens of the Wahda Bank app and the Tax Authority platform. It switches between English and Arabic and adapts fully to phones.</p>
+            <div class="chips"><span class="chip">Web design</span><span class="chip">Arabic / English</span><span class="chip">Responsive</span></div>
+          </div>
+          <div class="case-media">
+            <figure class="shot"><figcaption>Home · 1440 desktop</figcaption><img src="images/ft-home.jpg" width="1600" height="1000" alt="Future Tech home page hero: Innovative technology solutions that move your business forward"></figure>
+            <div class="duo">
+              <figure class="shot"><figcaption>Projects · Wahda Bank app</figcaption><img src="images/ft-wahda.jpg" width="1600" height="1000" alt="Project showcase with the Wahda Bank app on a phone"></figure>
+              <figure class="shot"><figcaption>Projects · Tax Authority</figcaption><img src="images/ft-tax.jpg" width="1600" height="1000" alt="Project showcase with the Tax Authority digital platform"></figure>
+            </div>
+            <div class="ft-phones" aria-label="Future Tech on mobile">
+              <img src="images/ft-m-home.jpg" width="600" height="1300" alt="Mobile home page" loading="lazy">
+              <img src="images/ft-m-services.jpg" width="600" height="1300" alt="Mobile services slider" loading="lazy">
+              <img src="images/ft-m-projects.jpg" width="600" height="1300" alt="Mobile projects section" loading="lazy">
+            </div>
+          </div>
+        </article>
+
       </div>
 
       <div class="sub-head" data-reveal><h3>More <span class="serif">designs</span></h3><p>Landing pages and web projects. Hover a page to scroll through it.</p></div>
       <div class="more" data-reveal>
-        <article class="more-card">
-          <div class="more-media long" style="background:var(--t-invoice)"><img src="images/web-futuretech.jpg" width="741" height="2000" alt="Future Tech company website wireframe"></div>
-          <div class="more-text"><span class="idx"><b>05</b> / Website · In progress</span><h3>Future Tech website</h3><p>A cleaner, structured redesign of the company website, from services to contact.</p></div>
-        </article>
         <article class="more-card">
           <div class="more-media long" style="background:#fdf3e1"><img src="images/web-haircare.jpg" width="618" height="2000" alt="HairCare serum landing page"></div>
           <div class="more-text"><span class="idx"><b>06</b> / Landing page</span><h3>HairCare serum</h3><p>A product landing page that walks visitors from benefits to reviews to a clear offer.</p></div>
